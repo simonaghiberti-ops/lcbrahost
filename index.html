@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lions Club Bra Host — Dashboard Presidenziale</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#08111f;
+    --bg-soft:#0d1b2e;
+    --panel:#112038;
+    --panel-2:#152742;
+    --gold:#c8a45a;
+    --gold-soft:#e5c98c;
+    --text:#edf1f7;
+    --muted:#93a0b6;
+    --border:rgba(255,255,255,0.08);
+    --success:#5fa97f;
+    --warning:#c9964c;
+    --danger:#cb6565;
+    --info:#6ea3ff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(180deg,#08111f 0%, #0d1b2e 100%);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+}
+
+h1,h2,h3{
+    font-family:'DM Serif Display',serif;
+    font-weight:400;
+}
+
+.container{
+    width:95%;
+    max-width:1500px;
+    margin:auto;
+    padding:40px 0;
+}
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:40px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+}
+
+.hero-left{
+    max-width:800px;
+}
+
+.eyebrow{
+    text-transform:uppercase;
+    letter-spacing:3px;
+    color:var(--gold);
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.hero h1{
+    font-size:52px;
+    line-height:1.05;
+    margin-bottom:18px;
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.8;
+    max-width:700px;
+}
+
+.status{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    min-width:320px;
+}
+
+.status h3{
+    color:var(--gold-soft);
+    margin-bottom:20px;
+}
+
+.status-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:14px;
+}
+
+.status-label{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.status-value{
+    font-weight:700;
+}
+
+.high{ color:var(--success); }
+.medium{ color:var(--warning); }
+
+.grid-metrics{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:50px;
+}
+
+.metric{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:30px;
+}
+
+.metric-value{
+    font-size:52px;
+    font-family:'DM Serif Display',serif;
+    color:var(--gold-soft);
+    line-height:1;
+}
+
+.metric-label{
+    margin-top:10px;
+    color:var(--muted);
+    line-height:1.5;
+}
+
+.section{
+    margin-bottom:70px;
+}
+
+.section-title{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.section-sub{
+    color:var(--muted);
+    margin-bottom:30px;
+    line-height:1.7;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:28px;
+    transition:0.25s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(200,164,90,0.4);
+}
+
+.card h3{
+    color:var(--gold-soft);
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.quote{
+    margin-top:18px;
+    padding-left:18px;
+    border-left:3px solid var(--gold);
+    color:#d9d3c4;
+    font-style:italic;
+    line-height:1.8;
+}
+
+.matrix{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.matrix-box{
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+}
+
+.matrix-box h3{
+    margin-bottom:20px;
+    color:var(--gold-soft);
+}
+
+.pill{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:999px;
+    margin:6px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.green{
+    background:rgba(95,169,127,0.15);
+    color:#82d7a3;
+}
+
+.orange{
+    background:rgba(201,150,76,0.15);
+    color:#f2bc72;
+}
+
+.blue{
+    background:rgba(110,163,255,0.15);
+    color:#8cb6ff;
+}
+
+.red{
+    background:rgba(203,101,101,0.15);
+    color:#ffaaaa;
+}
+
+.timeline{
+    border-left:2px solid rgba(200,164,90,0.4);
+    margin-left:15px;
+    padding-left:30px;
+}
+
+.timeline-item{
+    margin-bottom:35px;
+    position:relative;
+}
+
+.timeline-item:before{
+    content:'';
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--gold);
+    position:absolute;
+    left:-38px;
+    top:4px;
+}
+
+.timeline-item h4{
+    font-size:20px;
+    color:var(--gold-soft);
+    margin-bottom:8px;
+}
+
+.timeline-item p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.footer{
+    margin-top:80px;
+    padding:40px 0;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    text-align:center;
+    line-height:1.8;
+}
+
+@media(max-width:900px){
+
+.hero h1{
+    font-size:38px;
+}
+
+.matrix{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+
+<div class="hero-left">
+
+<div class="eyebrow">
+Lions Club Bra Host · Retrospettiva 2025–26
+</div>
+
+<h1>
+Guardare indietro<br>
+per costruire il domani.
+</h1>
+
+<p>
+Questa dashboard non rappresenta solamente un'analisi statistica del questionario di fine anno sociale.  
+Rappresenta una fotografia emotiva, organizzativa e strategica del Club.
+<br><br>
+Dalle risposte emerge chiaramente una realtà viva, innovativa, coesa e profondamente relazionale.  
+Il rischio maggiore non è la mancanza di idee, ma perdere l’equilibrio umano costruito nel tempo.
+</p>
+
+</div>
+
+<div class="status">
+
+<h3>Stato di salute del Club</h3>
+
+<div class="status-row">
+<span class="status-label">Coesione</span>
+<span class="status-value high">Alta</span>
+</div>
+
+<div class="status-row">
+<span class="status-label">Energia interna</span>
+<span class="status-value high">Alta</span>
+</div>
+
+<div class="status-row">
+<span class="status-label">Innovazione</span>
+<span class="status-value high">Molto alta</span>
+</div>
+
+<div class="status-row">
+<span class="status-label">Partecipazione</span>
+<span class="status-value medium">Da monitorare</span>
+</div>
+
+<div class="status-row">
+<span class="status-label">Rischio dispersione</span>
+<span class="status-value medium">Moderato</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="grid-metrics">
+
+<div class="metric">
+<div class="metric-value">9</div>
+<div class="metric-label">
+Risposte analizzate
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-value">5</div>
+<div class="metric-label">
+Citazioni sul clima interno e coesione
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-value">7/9</div>
+<div class="metric-label">
+Soci soddisfatti del calendario meeting
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-value">100%</div>
+<div class="metric-label">
+Percezione positiva della convivialità
+</div>
+</div>
+
+</div>
+
+<div class="section">
+
+<h2 class="section-title">
+Cosa NON perdere
+</h2>
+
+<p class="section-sub">
+Dal questionario emergono alcuni elementi identitari del Club.
+Modificarli senza una ragione forte rischierebbe di rompere l’equilibrio costruito.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Convivialità</h3>
+<p>
+La convivialità non è percepita come semplice “cena”, ma come il vero collante umano del Club.
+Ridurre tempo o qualità del momento conviviale potrebbe diminuire coinvolgimento e senso di appartenenza.
+</p>
+
+<div class="quote">
+“Il tempo dedicato allo stare insieme è fondamentale.”
+</div>
+</div>
+
+<div class="card">
+<h3>Cadenza ogni 3 settimane</h3>
+<p>
+Il ritmo attuale viene percepito come equilibrato:
+sufficiente continuità senza diventare invasivo.
+È uno dei punti organizzativi più apprezzati.
+</p>
+</div>
+
+<div class="card">
+<h3>Innovazione continua</h3>
+<p>
+Il Club viene percepito come innovativo e diverso rispetto ad altre realtà associative.
+Eventi come Masterchef e Tricolore al Belvedere sono già diventati elementi identitari.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2 class="section-title">
+Segnali deboli emersi
+</h2>
+
+<p class="section-sub">
+Non sono criticità strutturali, ma segnali da osservare prima che diventino problemi.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Partecipazione discontinua</h3>
+<p>
+Più soci segnalano una diminuzione della presenza ai meeting.
+Non emerge stanchezza verso il Club, ma necessità di formule più leggere e coinvolgenti.
+</p>
+</div>
+
+<div class="card">
+<h3>Bisogno di networking reale</h3>
+<p>
+I soci chiedono più momenti di scambio professionale e umano.
+Il Club potrebbe diventare una rete concreta di valore reciproco.
+</p>
+</div>
+
+<div class="card">
+<h3>Comunicazione esterna</h3>
+<p>
+La comunicazione interna funziona bene.
+Quella verso il territorio viene percepita come insufficiente rispetto alla qualità delle attività svolte.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2 class="section-title">
+Mappa strategica
+</h2>
+
+<p class="section-sub">
+Priorità future classificate per impatto potenziale e sforzo richiesto.
+</p>
+
+<div class="matrix">
+
+<div class="matrix-box">
+
+<h3>Alto impatto · Basso sforzo</h3>
+
+<span class="pill green">Responsabile social</span>
+<span class="pill green">Meeting alternativi</span>
+<span class="pill green">Tavole rotonde</span>
+<span class="pill green">Coinvolgimento Leo</span>
+
+</div>
+
+<div class="matrix-box">
+
+<h3>Alto impatto · Alto sforzo</h3>
+
+<span class="pill orange">Masterchef bis</span>
+<span class="pill orange">Nuovi service territoriali</span>
+<span class="pill orange">Cittadella salute evoluta</span>
+
+</div>
+
+<div class="matrix-box">
+
+<h3>Medio impatto · Basso sforzo</h3>
+
+<span class="pill blue">Cena vegetariana</span>
+<span class="pill blue">Ospiti esterni</span>
+<span class="pill blue">Aperitivi informali</span>
+
+</div>
+
+<div class="matrix-box">
+
+<h3>Da monitorare</h3>
+
+<span class="pill red">Partecipazione</span>
+<span class="pill red">Soci poco attivi</span>
+<span class="pill red">Dispersione energie</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2 class="section-title">
+Momenti identitari dell’anno
+</h2>
+
+<p class="section-sub">
+Gli eventi che hanno generato maggiore senso di appartenenza e riconoscibilità del Club.
+</p>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h4>Masterchef</h4>
+<p>
+Evento percepito come altamente innovativo, coinvolgente e distintivo.
+Più soci chiedono apertamente una seconda edizione.
+</p>
+</div>
+
+<div class="timeline-item">
+<h4>Tricolore al Belvedere</h4>
+<p>
+Nonostante fosse la prima edizione, viene già percepito come tradizione futura.
+Ha generato forte identità territoriale.
+</p>
+</div>
+
+<div class="timeline-item">
+<h4>Cittadella della Salute</h4>
+<p>
+Evento ad alto valore sociale e territoriale.
+Conferma il ruolo del Club come attore concreto sul territorio.
+</p>
+</div>
+
+<div class="timeline-item">
+<h4>Collaborazione con i Leo</h4>
+<p>
+La relazione con il Leo Club emerge come investimento strategico per il futuro del Club.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2 class="section-title">
+Visione futura emersa dal questionario
+</h2>
+
+<p class="section-sub">
+Il sentimento prevalente non è rivoluzione, ma evoluzione intelligente.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<h3>Innovare senza raffreddare</h3>
+<p>
+I soci desiderano innovazione, ma senza trasformare il Club in una struttura troppo gestionale o impersonale.
+</p>
+</div>
+
+<div class="card">
+<h3>Proteggere l’energia umana</h3>
+<p>
+Il valore più forte percepito non è organizzativo ma relazionale:
+il Club è prima di tutto un gruppo umano.
+</p>
+</div>
+
+<div class="card">
+<h3>Continuità intelligente</h3>
+<p>
+Le richieste non vanno nella direzione di stravolgere, ma di consolidare ciò che funziona introducendo nuovi stimoli mirati.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Dashboard Presidenziale · Lions Club Bra Host  
+Analisi strategica costruita sulle risposte del questionario di retrospettiva anno sociale 2025–26
+
+</div>
+
+</div>
+
+</body>
+</html>
